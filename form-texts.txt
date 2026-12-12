@@ -1,0 +1,33 @@
+Long Tail Wallet — submit-form texts
+Track: Long Tail: Consumer Apps with Coingecko Data
+(Link fields have the https:// prefix built in — paste WITHOUT https://)
+
+Link to Your Submission:
+azkaanugrah30-debug.github.io/long-tail-wallet/
+
+Tweet Link:
+x.com/insiderchainn/status/[LINK THREAD SETELAH DIPOSTING]
+
+Public GitHub repository:
+github.com/azkaanugrah30-debug/long-tail-wallet
+
+Demo video, up to 3 minutes (YouTube, Loom or X):
+youtu.be/[LINK VIDEO YOUTUBE SETELAH DI-UPLOAD]
+
+Project name and one-line pitch:
+Long Tail Wallet — a friendly Solana wallet viewer that tells beginners what a wallet holds and what it is worth, in plain words.
+
+What role does Coingecko API play in your project?
+CoinGecko API is the core of the product: every value on the page comes from it. The snapshot script prices the example wallet with the CoinGecko Pro API (simple price for SOL, token prices by contract address for every token, each with its 24-hour change), and the live lookup uses the public CoinGecko API the same way. Token names and symbols come from the CoinGecko onchain token endpoint. Without CoinGecko data there would be balances but no values, no 24-hour changes, and no plain-language digest — the prices ARE the product.
+
+How does your project use Solana?
+The app reads live onchain data from Solana mainnet: it fetches a wallet's SOL balance and all of its token accounts (Token program and Token-2022) through the Solana RPC, then values each holding. Everything shown is a real Solana wallet, token, or balance, and every token links to Solscan so anyone can verify it onchain.
+
+Team members' X handles:
+@insiderchainn
+
+Any feedback on building with Coingecko API? (optional)
+The public API rate limits made live price refreshes from a browser flaky (401/429 without a key), which is why the app renders a committed snapshot first and refreshes live in the background. The token-price-by-contract-address endpoint was essential for pricing long-tail tokens, and the onchain token-info endpoint filled in names and symbols for tokens the DEX lists miss.
+
+Anything Else? (optional)
+(leave empty)
