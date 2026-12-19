@@ -1,0 +1,5 @@
+1/ Someone just sent you SOL? You open your wallet and see strange names and numbers. I built Long Tail Wallet to answer the only question that matters: what do I own, and what is it worth? My Consumer Apps entry for the @coingecko_api x @superteam hackathon.
+2/ Try the example wallet: worth $4.69M across 50 tokens. Biggest holding is SOL — about 31% ($1.46M) — then USDC $1.17M and USDT $512K. About 36% sits in stablecoins, digital dollars that stay near $1.
+3/ The heart of it is the plain-language digest. No jargon, just sentences: "In the last 24 hours it went down $62,379 (-1.31%). That is mostly because SOL moved -1.78%." A weekly wallet digest, written from live numbers.
+4/ How it works: paste any Solana address. The page reads the wallet live from Solana mainnet, prices everything with the CoinGecko API, and explains it in plain words. Read-only — it never asks for your seed phrase or private key.
+5/ Live demo: https://azkaanugrah30-debug.github.io/long-tail-wallet/ | Repo: https://github.com/azkaanugrah30-debug/long-tail-wallet | Demo video: https://youtu.be/oebvAndNqSA | Built with @coingecko_api data on Solana.
