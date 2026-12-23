@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Long Tail Wallet — What Is In This Wallet?</title>
+<meta name="description" content="A friendly Solana wallet viewer for people new to crypto: paste any wallet address and see what it holds, what it is worth, and what changed today — in plain words.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">👛</span>
+      <div>
+        <h1>Long Tail Wallet</h1>
+        <p class="tagline">What is in this wallet — in plain words</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="price-chips">
+        <span class="chip" id="solChip">SOL —</span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap attrib-bar">Prices by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> · Wallet data read live from Solana mainnet · Built for the <a href="https://superteam.fun/earn/hackathon/long-tail" target="_blank" rel="noopener">Long Tail Hackathon</a> (CoinGecko API × Superteam)</div>
+</header>
+
+<main class="wrap">
+  <div id="statusBar" class="status" role="status">Loading the example wallet…</div>
+
+  <section class="card hero" id="lookupCard">
+    <h2>What is in this wallet?</h2>
+    <p class="user-line">Made for someone new to crypto who just received SOL or tokens and wants to know: <strong>what do I own, and what is it worth?</strong></p>
+    <p class="section-note">Paste any Solana wallet address below. No sign-in, no app to install — and this page only ever <em>looks</em> at a wallet. It never asks for your seed phrase or private key.</p>
+    <div class="lookup-row">
+      <input id="addrInput" type="text" placeholder="Paste a Solana wallet address…" autocomplete="off" spellcheck="false" aria-label="Solana wallet address">
+      <button id="viewBtn" class="btn primary" type="button">See what&rsquo;s inside</button>
+      <button id="exampleBtn" class="btn" type="button">Try an example</button>
+    </div>
+    <p class="fine-print">Read from Solana mainnet · Prices by CoinGecko API · <span id="viewingAddr"></span></p>
+    <p class="fine-print" id="readOnlyNote">🔒 Read-only: this page can only look at public wallet data. Nobody can move your money from here.</p>
+  </section>
+
+  <section class="card notice" id="noticeCard" hidden>
+    <h2 id="noticeTitle"></h2>
+    <p id="noticeText"></p>
+    <div class="notice-actions">
+      <button id="noticeRetry" class="btn" type="button" hidden>Try again</button>
+      <button id="noticeExample" class="btn" type="button" hidden>See the example wallet instead</button>
+    </div>
+  </section>
+
+  <section class="card digest" id="digestCard" hidden>
+    <h2>Your wallet in plain words <span class="sub">the weekly wallet digest</span></h2>
+    <ul id="digestList" class="digest-list"></ul>
+    <p class="attrib">Plain-language summary written from the live numbers below · Prices: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a></p>
+  </section>
+
+  <section class="card total" id="totalCard" hidden>
+    <h2>Total value</h2>
+    <div class="big-number"><span id="totalValue">—</span></div>
+    <p class="means" id="totalMeans">That is the total value of everything in this wallet right now, in US dollars.</p>
+    <div class="change-row">
+      <span class="change-label">Change in the last 24 hours:</span>
+      <span class="change-value" id="totalChange">—</span>
+    </div>
+    <p class="means" id="changeMeans"></p>
+    <div class="quick-facts" id="quickFacts"></div>
+    <p class="attrib">Prices and 24h changes: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> · Wallet contents read from Solana mainnet</p>
+  </section>
+
+  <section class="card" id="allocCard" hidden>
+    <h2>Where the money sits <span class="sub">share of the total value</span></h2>
+    <p class="section-note">Each bar is one token. The longer the bar, the bigger its share of the wallet.</p>
+    <div id="allocBars" class="alloc-bars"></div>
+    <p class="attrib">Values from <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> prices</p>
+  </section>
+
+  <section class="card" id="holdingsCard" hidden>
+    <h2>Everything in the wallet <span class="sub" id="holdingsCount"></span></h2>
+    <p class="section-note">Every token this wallet holds, with its price and how it moved in the last day. Tap a token name to check it on Solscan.</p>
+    <div class="table-wrap">
+      <table class="holdings">
+        <thead>
+          <tr><th>Token</th><th>You hold</th><th>Price</th><th>Value</th><th>Last 24 hours</th></tr>
+        </thead>
+        <tbody id="holdingsBody"></tbody>
+      </table>
+    </div>
+    <p class="attrib">Prices and 24h changes: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> · <a id="solscanWalletLink" href="https://solscan.io/" target="_blank" rel="noopener">See this wallet on Solscan ↗</a></p>
+  </section>
+</main>
+
+<footer class="wrap site-footer">
+  <p><strong>Long Tail Wallet</strong> — a friendly Solana wallet viewer for people new to crypto. Prices by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a>. Built for the <a href="https://superteam.fun/earn/hackathon/long-tail" target="_blank" rel="noopener">Long Tail Hackathon</a> (CoinGecko API × Superteam), Consumer Apps track.</p>
+  <p>Wallet contents are read live from Solana mainnet (public data — anyone can look at any wallet address). This page never asks for a seed phrase or private key, and it can never move funds. Not financial advice — do your own research.</p>
+  <p class="footer-meta"><span id="lastUpdated">Last updated: —</span> · <span id="cacheState">—</span></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
